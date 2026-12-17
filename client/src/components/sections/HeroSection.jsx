@@ -381,8 +381,33 @@ export default function HeroSection() {
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const activeRole = portfolioData.hero.roles[roleIdx];
+  // const activeRole = portfolioData.hero.roles[roleIdx];
+  const mernRoles = [
+    { top: "Senior Full Stack", bottom: "MERN Developer" },
+    { top: "Multi-Tenant SaaS &", bottom: "CRM Architect" },
+    { top: "React · Node · Express ·", bottom: "MongoDB Engineer" },
+    { top: "RBAC · Razorpay &", bottom: "Linux VPS Builder" },
+  ];
 
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [isRoleVisible, setIsRoleVisible] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsRoleVisible(false);
+
+      const showTimer = setTimeout(() => {
+        setRoleIndex((prev) => (prev + 1) % mernRoles.length);
+        setIsRoleVisible(true);
+      }, 200);
+
+      return () => clearTimeout(showTimer);
+    }, 2800);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const activeRole = mernRoles[roleIndex];
   return (
     <section
       ref={heroRef}
@@ -428,12 +453,12 @@ export default function HeroSection() {
           </motion.h1>
 
           {/* Animated Dual-Line Role Switcher */}
-          <motion.div
+          {/* <motion.div
             variants={fadeUpSmooth}
             className="mb-0 flex  w-full flex-col justify-center "
           >
             <AnimatePresence mode="wait" initial={false}>
-              {/* Single-Row Animated Role Switcher */}
+            
               <motion.div
                 variants={fadeUpSmooth}
                 className="mb-1 flex min-h-[2.75rem] w-full items-center sm:min-h-[2.5rem]"
@@ -465,8 +490,50 @@ export default function HeroSection() {
                 </AnimatePresence>
               </motion.div>
             </AnimatePresence>
-          </motion.div>
+          </motion.div> */}
+          {/* Single Role Title — Smooth Shimmer & Glow Animation */}
+          <motion.div
+            variants={fadeUpSmooth}
+            className="mb-1 flex min-h-[1.5rem] w-full items-center sm:min-h-[1.75rem]"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-3"
+            >
+              {/* Top / Prefix Word */}
+              {/* <span className="text-sm font-light tracking-[0.18em] text-slate-300 uppercase sm:text-xl lg:text-[1.7rem]">
+                Senior
+              </span> */}
 
+              {/* Main Animated Gradient Title */}
+              <span className="font-display inline-flex items-center gap-2.5 text-2xl font-black tracking-[0.02em] sm:text-3xl lg:text-[2.25rem]">
+                <motion.span
+                  animate={{ backgroundPosition: ["0% 50%", "200% 50%"] }}
+                  transition={{
+                    duration: 4.5,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                  className="bg-[linear-gradient(110deg,#67e8f9,45%,#e0f2fe,55%,#818cf8)] bg-[length:200%_100%] bg-clip-text text-transparent"
+                >
+                  MERN Stack Developer
+                </motion.span>
+
+                {/* Smooth Pulsing Accent Bar */}
+                <motion.span
+                  className="inline-block h-5 w-[3px] shrink-0 rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee] sm:h-7"
+                  animate={{ opacity: [1, 0.25, 1], scaleY: [1, 0.85, 1] }}
+                  transition={{
+                    duration: 1.4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+              </span>
+            </motion.div>
+          </motion.div>
           {/* Bio Summary */}
           <motion.p
             layout="position"

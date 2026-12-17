@@ -334,7 +334,7 @@ export default function AboutSection() {
 
           <motion.div
             variants={fadeUpSmooth}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
+            className="mt-8 flex flex-nowrap items-center gap-3.5"
           >
             <motion.a
               whileHover={{ y: -2, scale: 1.02 }}
